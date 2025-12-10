@@ -68,7 +68,6 @@ body.dark-mode .tab-panel {
 /* Cards */
 body.dark-mode .card {
   background-color: var(--bg-primary);
-  border: 1px solid var(--border-color);
 }
 
 body.dark-mode .card-header {
@@ -90,7 +89,6 @@ body.dark-mode .card-body {
 /* Sections */
 body.dark-mode .options-section {
   background-color: var(--bg-primary);
-  border: 1px solid var(--border-color);
 }
 
 body.dark-mode .options-section h2 {
@@ -151,7 +149,6 @@ body.dark-mode textarea::placeholder {
 body.dark-mode button {
   background-color: var(--bg-tertiary);
   color: var(--text-primary);
-  border: 1px solid var(--border-color);
 }
 
 body.dark-mode button:hover:not(:disabled) {
@@ -674,4 +671,5 @@ body.dark-mode .category-checkbox {
   background-color: var(--bg-tertiary);
   border-color: var(--border-color);
 }
+
 
