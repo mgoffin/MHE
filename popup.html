@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Multi-Hunt Launcher</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="popup-root">
+    <h1 class="popup-title">Multi-Hunt Launcher</h1>
+
+    <div class="field">
+      <label for="category-select">Category</label>
+      <select id="category-select"></select>
+      <div id="no-categories-hint" class="hint" style="display:none;">
+        No configured categories with URLs. Open settings to add some.
+      </div>
+      <div class="hint">
+        URLs to open for this category: <span id="url-count">0</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="value-input">Value</label>
+      <input id="value-input" type="text" placeholder="e.g. 1.2.3.4 or example.com" />
+    </div>
+    <div class="hint">
+      Value is only needed for Categories that require a token.
+    </div>
+
+    <div class="field">
+      <label for="tab-group-input">Tab Group Name</label>
+      <input id="tab-group-input" type="text" placeholder="Hunting!" />
+      <label class="checkbox-row">
+        <input id="no-group-checkbox" type="checkbox" />
+        <span>Don't group tabs</span>
+      </label>
+    </div>
+
+    <div class="field">
+      <label>Highlight huntable items on this page</label>
+      <button
+        id="highlight-toggle"
+        class="icon-toggle icon-off"
+        title="IOC highlighting is OFF (click to enable)"
+        type="button"
+      >
+        🔍
+      </button>
+      <div class="hint">
+        When enabled, this page is scanned for IPs, domains, URLs, hashes, emails, etc.,
+        and matches are highlighted in light blue.
+      </div>
+    </div>
+
+    <div class="buttons-row">
+      <button id="hunt-btn" class="btn primary">Hunt</button>
+      <button id="options-btn" class="btn secondary" title="Open settings">
+        ⚙️
+      </button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

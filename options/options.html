@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Multi-Hunt Configuration</title>
+  <link rel="stylesheet" href="options.css" />
+  <link rel="stylesheet" href="dark-mode.css" />
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <h1>Multi-Hunt Configuration</h1>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-navigation">
+      <button class="tab-button active" data-tab="general">General Settings</button>
+      <button class="tab-button" data-tab="ioc-patterns">IOC Pattern Matching</button>
+      <button class="tab-button" data-tab="disabled-domains">Disabled Domains</button>
+      <button class="tab-button" data-tab="categories">Categories</button>
+      <button class="tab-button" data-tab="import-export">Import/Export</button>
+    </nav>
+
+    <main class="options-main">
+      <!-- Tab Panel: General Settings -->
+      <div class="tab-panel active" id="tab-general">
+      <section class="options-section options-section--general options-section--fullwidth">
+        <h2>General Settings</h2>
+        <p class="section-description">
+          Global options that affect how the extension behaves. All settings on this page auto-save on change.
+        </p>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Remember Tab Group name</span>
+            <small>
+              When enabled, the popup will remember the last Tab Group name you used
+              for hunts and pre-fill it next time.
+            </small>
+          </div>
+          <div class="settings-control">
+            <label class="toggle-label">
+              <input type="checkbox" id="remember-tabgroup-checkbox" />
+              <span>Remember last Tab Group name in popup</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Remember Last Category</span>
+            <small>
+              When enabled, the popup will remember the last category you selected
+              and pre-select it next time.
+            </small>
+          </div>
+          <div class="settings-control">
+            <label class="toggle-label">
+              <input type="checkbox" id="remember-category-checkbox" />
+              <span>Remember last category in popup</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Remember "Don't group tabs"</span>
+            <small>
+              When enabled, the popup will remember your "Don't group tabs" checkbox
+              state and restore it next time.
+            </small>
+          </div>
+          <div class="settings-control">
+            <label class="toggle-label">
+              <input type="checkbox" id="remember-dontgroup-checkbox" />
+              <span>Remember "Don't group tabs" setting in popup</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Enable Debug Logging</span>
+            <small>
+              When enabled, the extension will output detailed debug information to
+              the browser console. Useful for troubleshooting issues. Requires page
+              reload to take full effect.
+            </small>
+          </div>
+          <div class="settings-control">
+            <label class="toggle-label">
+              <input type="checkbox" id="debug-mode-checkbox" />
+              <span>Enable debug logging</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Dark Mode</span>
+            <small>
+              Switch between light and dark themes. Dark mode reduces eye strain
+              during long investigation sessions.
+            </small>
+          </div>
+          <div class="settings-control">
+            <label class="toggle-label">
+              <input type="checkbox" id="dark-mode-checkbox" />
+              <span>Enable dark mode</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Auto-highlight IOCs (moved from IOC Highlighting section) -->
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Automatic IOC highlighting</span>
+            <small>Turn on real-time IOC highlighting on all pages.</small>
+          </div>
+          <div class="settings-control">
+            <label class="toggle-label">
+              <input type="checkbox" id="auto-highlight-checkbox" />
+              <span>Automatically highlight IOCs on pages</span>
+            </label>
+          </div>
+        </div>
+      </section>
+      </div>
+      <!-- End Tab Panel: General Settings -->
+
+      <!-- Tab Panel: IOC Pattern Matching -->
+      <div class="tab-panel" id="tab-ioc-patterns">
+      <section class="options-section options-section--ioc">
+        <h2>IOC Pattern Matching</h2>
+        <p class="section-description">
+          Define custom patterns and manage domains where IOC highlighting should be disabled.
+          All settings on this page auto-save on change.
+        </p>
+
+        <!-- Custom IOC Patterns (moved up) -->
+        <div class="settings-row settings-row--fullwidth">
+          <div class="settings-label">
+            <span>Custom IOC Patterns</span>
+            <small>
+              Define custom regular expression patterns to detect organization-specific
+              IOCs. Each pattern will be highlighted with its assigned color.
+            </small>
+          </div>
+          <div class="settings-control">
+            <div class="custom-patterns-manager custom-patterns-manager--fullwidth">
+              <div class="add-pattern-controls">
+                <input
+                  type="text"
+                  id="custom-pattern-name-input"
+                  placeholder="Pattern name (e.g., Bitcoin Address)"
+                  class="pattern-name-input"
+                />
+                <input
+                  type="text"
+                  id="custom-pattern-type-input"
+                  placeholder="Type (e.g., cryptocurrency)"
+                  class="pattern-type-input"
+                />
+                <input
+                  type="text"
+                  id="custom-pattern-regex-input"
+                  placeholder="Regex pattern (e.g., ^[13][a-km-zA-HJ-NP-Z1-9]{25,34}$)"
+                  class="pattern-regex-input"
+                />
+                <input
+                  type="text"
+                  id="custom-pattern-test-input"
+                  placeholder="Test your regex here (optional)"
+                  class="pattern-test-input"
+                  style="grid-column: 3; margin-top: 4px;"
+                />
+                <input
+                  type="color"
+                  id="custom-pattern-color-input"
+                  value="#fff3b0"
+                  title="Highlight color"
+                />
+                <button id="add-custom-pattern-btn" class="btn-add">Add Pattern</button>
+              </div>
+              <div class="pattern-hint">
+                <strong>Examples:</strong>
+                Bitcoin: <code>^[13][a-km-zA-HJ-NP-Z1-9]{25,34}$</code>,
+                Ethereum: <code>^0x[a-fA-F0-9]{40}$</code>,
+                Custom ID: <code>MALWARE-\d{4}-[A-Z]{3}</code>
+              </div>
+              <ul id="custom-patterns-list" class="custom-patterns-list">
+                <!-- Patterns will be populated here -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+      <!-- End Tab Panel: IOC Pattern Matching -->
+
+      <!-- Tab Panel: Disabled Domains -->
+      <div class="tab-panel" id="tab-disabled-domains">
+      <section class="options-section">
+        <h2>Disabled Domains</h2>
+        <p class="section-description">
+          Manage domains where IOC highlighting should be completely disabled.
+          Supports wildcards for matching subdomains.
+        </p>
+
+        <!-- Disabled Domains -->
+        <div class="settings-row settings-row--fullwidth">
+          <div class="settings-label">
+            <span>Disabled domains list</span>
+            <small>
+              IOC highlighting will be completely disabled on these domains.
+              Supports wildcards (e.g., *.example.com).
+            </small>
+          </div>
+          <div class="settings-control">
+            <div class="disabled-domains-manager disabled-domains-manager--fullwidth">
+              <div class="add-domain-controls">
+                <input
+                  type="text"
+                  id="disabled-domain-input"
+                  placeholder="example.com or *.example.com"
+                  class="domain-input"
+                />
+                <button id="add-disabled-domain-btn" class="btn-add">Add Domain</button>
+              </div>
+              <div class="domain-hint">
+                <strong>Examples:</strong>
+                <code>example.com</code> (exact),
+                <code>*.example.com</code> (all subdomains),
+                <code>www.example.com</code> (specific subdomain)
+              </div>
+              <ul id="disabled-domains-list" class="disabled-domains-list">
+                <!-- Domains will be populated here -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+      <!-- End Tab Panel: Disabled Domains -->
+
+      <!-- Tab Panel: Categories -->
+      <div class="tab-panel" id="tab-categories">
+
+      <!-- Token Reference Guide -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Token Reference</h2>
+        </div>
+        <div class="card-body">
+          <p class="section-description">
+            These placeholders can be used inside your URLs. They will be replaced at
+            hunt time using the value you provide and other computed details.
+            Tokens are case-sensitive and must be used exactly as shown. Click a
+            group to expand its description.
+          </p>
+          <div class="token-help-panel">
+            <!-- Core tokens -->
+            <details>
+              <summary><strong>Core value tokens</strong></summary>
+              <table class="token-help-table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>{token_value}</code></td>
+                    <td>Raw value, exactly as entered.</td>
+                    <td><code>https://example.com/search?q={token_value}</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_trim}</code></td>
+                    <td>Value with leading/trailing whitespace removed.</td>
+                    <td><code>...q={token_trim}</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_lower}</code></td>
+                    <td>Lowercased value.</td>
+                    <td><code>.../ioc/{token_lower}</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_upper}</code></td>
+                    <td>Uppercased value.</td>
+                    <td><code>.../IOC/{token_upper}</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_encoded}</code></td>
+                    <td>URL-encoded value (<code>encodeURIComponent</code>).</td>
+                    <td><code>...q={token_encoded}</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_urlencode}</code></td>
+                    <td>Alias of <code>{token_encoded}</code>.</td>
+                    <td><code>...q={token_urlencode}</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_urldecode}</code></td>
+                    <td>URL-decoded value if possible, otherwise original.</td>
+                    <td><code>...q={token_urldecode}</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_base64}</code></td>
+                    <td>Base64 of the value.</td>
+                    <td><code>...value={token_base64}</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_base64url}</code></td>
+                    <td>URL-safe Base64 version.</td>
+                    <td><code>...value={token_base64url}</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+
+            <!-- String mangling -->
+            <details>
+              <summary><strong>String mangling</strong></summary>
+              <table class="token-help-table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>{token_nospace}</code></td>
+                    <td>Remove all whitespace.</td>
+                    <td><code>"ab c" → "abc"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_nodash}</code></td>
+                    <td>Remove all <code>-</code> characters.</td>
+                    <td><code>"aa-bb" → "aabb"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_noquotes}</code></td>
+                    <td>Remove single and double quotes.</td>
+                    <td><code>"'foo'" → "foo"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_slug}</code></td>
+                    <td>Lowercase, spaces to <code>-</code>, safe for slugs.</td>
+                    <td><code>"My IOC Name" → "my-ioc-name"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_filename}</code></td>
+                    <td>Sanitized for use as a file name.</td>
+                    <td><code>"report:1?.txt" → "report_1_.txt"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_hex}</code></td>
+                    <td>UTF-8 bytes as hex.</td>
+                    <td><code>"A" → "41"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_hex_decode}</code></td>
+                    <td>Hex decoded back to UTF-8.</td>
+                    <td><code>"68656c6c6f" → "hello"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_rot13}</code></td>
+                    <td>ROT13 transformation.</td>
+                    <td><code>"abc" → "nop"</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_reverse}</code></td>
+                    <td>Reverse the string.</td>
+                    <td><code>"abc" → "cba"</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+
+            <!-- Hashing -->
+            <details>
+              <summary><strong>Hashing</strong></summary>
+              <table class="token-help-table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>{token_sha1}</code></td>
+                    <td>SHA-1 hash of the value (WebCrypto).</td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_sha256}</code></td>
+                    <td>SHA-256 hash of the value (WebCrypto).</td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_sha512}</code></td>
+                    <td>SHA-512 hash of the value (WebCrypto).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+
+            <!-- IOC-specific -->
+            <details>
+              <summary><strong>IOC-specific helpers</strong></summary>
+              <table class="token-help-table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Input type</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>{token_ip_octet1}</code> … <code>{token_ip_octet4}</code></td>
+                    <td>IPv4</td>
+                    <td>Individual octets of the IP.</td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_domain_tld}</code></td>
+                    <td>Domain</td>
+                    <td>Simple TLD portion (last label).</td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_domain_root}</code></td>
+                    <td>Domain</td>
+                    <td>Root domain (last two labels).</td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_domain_sub}</code></td>
+                    <td>Domain</td>
+                    <td>Subdomain portion before the root.</td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_email_local}</code></td>
+                    <td>Email</td>
+                    <td>Local part before <code>@</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_email_domain}</code></td>
+                    <td>Email</td>
+                    <td>Domain part after <code>@</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+
+            <!-- Utility -->
+            <details>
+              <summary><strong>Utility tokens</strong></summary>
+              <table class="token-help-table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>{token_timestamp}</code></td>
+                    <td>Current UNIX timestamp (seconds).</td>
+                    <td><code>1714500000</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_iso_datetime}</code></td>
+                    <td>Current ISO-8601 date/time.</td>
+                    <td><code>2025-11-26T14:30:00.000Z</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_today}</code></td>
+                    <td>Current date in <code>YYYY-MM-DD</code>.</td>
+                    <td><code>2025-11-26</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>{token_uuid}</code></td>
+                    <td>Random UUID v4.</td>
+                    <td><code>550e8400-e29b-41d4-a716-446655440000</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+            <p class="token-help-note">
+              MD5 is not computed by the extension due to lack of support in WebCrypto.
+              If you need MD5-based lookups, configure a URL that expects the MD5
+              value as input and use <code>{token_value}</code>.
+            </p>
+            <p class="token-help-note">
+              Categories with <strong>“Require token placeholder”</strong> enabled must include
+              at least one <code>{token_*}</code> token that depends on the input value
+              (for example <code>{token_value}</code>). Utility tokens like
+              <code>{token_timestamp}</code> or <code>{token_uuid}</code> can be used alongside
+              these, but do not count by themselves toward the requirement.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bulk add URL to multiple Categories -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Bulk Add URL to Multiple Categories</h2>
+        </div>
+        <div class="card-body">
+          <button id="bulk-add-toggle" class="btn secondary">
+            URL for Multiple Categories
+          </button>
+          <p>
+            Use this panel to add a single URL to multiple Categories at once.
+            This is useful for adding common URLs to many
+            Categories without having to edit each one individually.
+          </p>
+          <div id="bulk-add-panel" class="bulk-add-panel hidden">
+            <div class="bulk-url-row">
+              <input
+                id="bulk-url-input"
+                type="text"
+                class="url-input"
+                placeholder="https://example.com/search?q={token_value}"
+              />
+              <span
+                id="bulk-url-warning"
+                class="url-warning-icon hidden"
+                title="URL must include {token_value}"
+              >
+                ❗
+              </span>
+            </div>
+
+            <div class="bulk-datatypes">
+              <p>Select Categories to apply this URL to:</p>
+              <div id="bulk-datatypes-container" class="bulk-datatypes-list"></div>
+            </div>
+
+            <div class="buttons-row">
+              <button id="bulk-save-btn" class="btn primary" disabled>
+                Save URL to Selected
+              </button>
+              <button id="bulk-cancel-btn" class="btn secondary">
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section class="card">
+        <div class="categories-header">
+          <h2>Categories</h2>
+          <p>
+            Categories <strong>define groups of URLs that will automatically spawn when you
+            perform a search with it</strong>. Categories can be a single URL, or a list of
+            as many URLs as you would like. In some situations you may want to have
+            URLs that don't use any token replacement, and are just for quickly spawning
+            commonly-browsed URLs. You can do that by unchecking the box for that
+            category that requires all URLs to have a token to replace.
+          </p>
+          <p>
+            Categories also have <strong>Tab Groups</strong>. You can have as many Tab Groups in a
+            Category as you would like. Each Tab Group contains its own set of URLs.
+            When you perform a hunt using that Category, each Tab Group will get created
+            with its corresponding URLs inside it.
+          </p>
+          <p>
+            You can <strong>drag and drop</strong> within a Category to organize the order with which your
+            URLs, Tab Groups, and Tab Group URLs open. You can drag URLs into and out of
+            Tab Groups as well. You can even have URLs between Tab Groups. This helps
+            drive your personal workflows.
+          </p>
+          <p>
+            To edit a field, you can click the <strong>pencil icon</strong> or double-click the field.
+            To save changes, press Enter. To delete a URL, Tab Group, or Category, click the <strong>trash can icon</strong>.
+            To perform a <strong>Test Hunt</strong>, click the Magnifying Glass.
+          </p>
+          <div class="categories-header-actions">
+            <button id="expand-all-categories" class="btn secondary">Expand All</button>
+            <button id="collapse-all-categories" class="btn secondary">Collapse All</button>
+          </div>
+        </div>
+        <div id="categories-container"></div>
+        <div class="card-body">
+          <div id="data-types-container" class="data-types-list"></div>
+
+          <div class="card-footer">
+            <button id="add-data-type-btn" class="btn secondary">
+              Add Category
+            </button>
+          </div>
+        </div>
+      </section>
+      </div>
+      <!-- End Tab Panel: Categories -->
+
+      <!-- Tab Panel: Import/Export -->
+      <div class="tab-panel" id="tab-import-export">
+      <!-- Import / Export Section -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Import / Export</h2>
+        </div>
+        <div class="card-body">
+          <p>
+            Export your configuration to a JSON file for backup or sharing.
+            Import a previously exported configuration file.
+          </p>
+          <div class="buttons-row">
+            <button id="export-btn" class="btn secondary">Export to File</button>
+            <button id="import-btn" class="btn secondary">Import from File</button>
+            <button id="reset-defaults-btn" class="btn secondary">
+              Reset to Defaults
+            </button>
+          </div>
+          <input type="file" id="import-file-input" accept=".json" style="display: none;" />
+        </div>
+      </section>
+      </div>
+      <!-- End Tab Panel: Import/Export -->
+    </main>
+  </div>
+
+  <script type="module" src="options-init.js"></script>
+</body>
+</html>

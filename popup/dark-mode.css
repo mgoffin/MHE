@@ -1,0 +1,253 @@
+/* Dark Mode Styles for Popup */
+
+body.dark-mode {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #3e3e3e;
+  --bg-hover: #4a4a4a;
+  --border-color: #555;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-muted: #888;
+  --accent-color: #4CAF50;
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Popup Root Container */
+body.dark-mode #popup-root {
+  background-color: var(--bg-primary);
+}
+
+/* Headers */
+body.dark-mode .popup-container {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+body.dark-mode .popup-header {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: var(--text-primary);
+}
+
+body.dark-mode .popup-title {
+  color: var(--text-primary);
+}
+
+/* Labels and Text */
+body.dark-mode label {
+  color: var(--text-primary);
+}
+
+body.dark-mode .hint {
+  color: var(--text-secondary);
+}
+
+body.dark-mode .field {
+  color: var(--text-primary);
+}
+
+/* Form Inputs */
+body.dark-mode select,
+body.dark-mode input[type="text"],
+body.dark-mode textarea {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+body.dark-mode select:focus,
+body.dark-mode input[type="text"]:focus,
+body.dark-mode textarea:focus {
+  border-color: var(--accent-color);
+  background-color: var(--bg-secondary);
+  outline: none;
+}
+
+body.dark-mode select option {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Checkboxes */
+body.dark-mode input[type="checkbox"] {
+  accent-color: var(--accent-color);
+}
+
+body.dark-mode .checkbox-row {
+  color: var(--text-primary);
+}
+
+body.dark-mode .checkbox-row span {
+  color: var(--text-primary);
+}
+
+/* Buttons - General */
+body.dark-mode button {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+body.dark-mode button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: #666;
+}
+
+body.dark-mode button:disabled {
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* Primary Button */
+body.dark-mode button.primary,
+body.dark-mode .hunt-button,
+body.dark-mode #hunt-btn {
+  background-color: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+body.dark-mode button.primary:hover:not(:disabled),
+body.dark-mode .hunt-button:hover:not(:disabled),
+body.dark-mode #hunt-btn:hover:not(:disabled) {
+  background-color: #45a049;
+  border-color: #45a049;
+}
+
+/* Secondary Button */
+body.dark-mode button.secondary,
+body.dark-mode #options-btn {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+body.dark-mode button.secondary:hover:not(:disabled),
+body.dark-mode #options-btn:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+}
+
+/* Icon Toggle Buttons */
+body.dark-mode .icon-toggle {
+  border: 1px solid var(--border-color);
+}
+
+body.dark-mode .icon-toggle.icon-off {
+  background: #8b3a3a; /* darker red */
+  color: #ffcccc;
+}
+
+body.dark-mode .icon-toggle.icon-on {
+  background: #2e7d32; /* darker green */
+  color: #c8e6c9;
+}
+
+body.dark-mode .icon-toggle.icon-enabled {
+  background: #2e7d32; /* darker green */
+  color: #c8e6c9;
+}
+
+body.dark-mode .icon-toggle.icon-disabled {
+  background: #8b3a3a; /* darker red */
+  color: #ffcccc;
+}
+
+body.dark-mode .icon-toggle.icon-enabled:hover {
+  background: #388e3c;
+}
+
+body.dark-mode .icon-toggle.icon-disabled:hover {
+  background: #a33a3a;
+}
+
+/* Sidebar Button */
+body.dark-mode .sidebar-button {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+body.dark-mode .sidebar-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+}
+
+body.dark-mode .sidebar-button:disabled {
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+body.dark-mode .sidebar-button svg {
+  fill: var(--text-primary);
+}
+
+body.dark-mode .sidebar-button:disabled svg {
+  fill: var(--text-muted);
+}
+
+/* Count Badge */
+body.dark-mode .count-badge {
+  color: var(--accent-color);
+}
+
+body.dark-mode .sidebar-button:disabled .count-badge {
+  color: var(--text-muted);
+}
+
+body.dark-mode #ioc-count-badge {
+  color: var(--accent-color);
+}
+
+/* URL Count */
+body.dark-mode .url-count,
+body.dark-mode #url-count {
+  color: var(--text-secondary);
+}
+
+/* Data Type Blocks */
+body.dark-mode .data-type-block {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+/* Badge */
+body.dark-mode .badge {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+/* Options Link */
+body.dark-mode .options-link {
+  color: #64b5f6;
+}
+
+body.dark-mode .options-link:hover {
+  color: #90caf9;
+}
+
+/* No Categories Hint */
+body.dark-mode #no-categories-hint {
+  color: var(--text-secondary);
+}
+
+/* Icon Button */
+body.dark-mode button.icon-button {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+}
+
+body.dark-mode button.icon-button:hover {
+  color: var(--accent-color);
+}
+

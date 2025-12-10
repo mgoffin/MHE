@@ -1,0 +1,234 @@
+{
+  "version": "2.0.0",
+  "lastUpdated": "2025-12-01",
+  "generalSettings": {
+    "rememberTabGroupName": false,
+    "rememberLastCategory": false,
+    "rememberDontGroupTabs": false,
+    "debugLoggingEnabled": false,
+    "darkModeEnabled": false
+  },
+  "highlightSettings": {
+    "highlightIocsEnabled": true,
+    "disabledHighlightDomains": [
+      "chrome://*",
+      "chrome-extension://*",
+      "localhost",
+      "127.0.0.1",
+      "file://*"
+    ],
+    "customIocPatterns": [
+      {
+        "name": "IPv4 Address",
+        "regex": "^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$",
+        "type": "ip",
+        "color": "#cfe8ff",
+        "enabled": true
+      },
+      {
+        "name": "Socket Address (IP:Port)",
+        "regex": "^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3}):(\\d{1,5})$",
+        "type": "socket",
+        "color": "#b3d9ff",
+        "enabled": true
+      },
+      {
+        "name": "IPv6 Address",
+        "regex": "^([0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}$",
+        "type": "ip",
+        "color": "#a8d5ff",
+        "enabled": true
+      },
+      {
+        "name": "Email Address",
+        "regex": "^[a-z0-9._+-]+@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$",
+        "type": "email",
+        "color": "#ffd6e7",
+        "enabled": true
+      },
+      {
+        "name": "URL (HTTP/HTTPS)",
+        "regex": "^https?:\\/\\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(\\:[0-9]+)?(\\/[^\\s'\"<>]*)?$",
+        "type": "url",
+        "color": "#ffe4b5",
+        "enabled": true
+      },
+      {
+        "name": "Windows Registry Key",
+        "regex": "^(HKEY_[A-Z_]+|HKLM|HKCU|HKCR|HKU|HKCC)\\\\.+$",
+        "type": "registry",
+        "color": "#ffd4a3",
+        "enabled": true
+      },
+      {
+        "name": "Domain Name",
+        "regex": "^([a-z0-9_]([a-z0-9_-]*[a-z0-9_])?\\.)+[a-z]{2,}$",
+        "type": "domain",
+        "color": "#d4f4dd",
+        "enabled": true
+      },
+      {
+        "name": "File Path/Name",
+        "regex": "\\.(exe|dll|sys|bat|cmd|ps1|sh|py|js|jar|war|zip|rar|tar|gz|7z|pdf|doc|docx|xls|xlsx|ppt|pptx|txt|log|ini|cfg|conf|xml|json|csv|dat|bin|img|iso|vhd|vmdk|ova|pkg|mod|dmg|app|deb|rpm)$",
+        "type": "filepath",
+        "color": "#e8e8e8",
+        "enabled": true
+      },
+      {
+        "name": "MD5 Hash",
+        "regex": "^[0-9a-f]{32}$",
+        "type": "hash",
+        "color": "#e6ccff",
+        "enabled": true
+      },
+      {
+        "name": "SHA-1 Hash",
+        "regex": "^[0-9a-f]{40}$",
+        "type": "hash",
+        "color": "#d9b3ff",
+        "enabled": true
+      },
+      {
+        "name": "SHA-256 Hash",
+        "regex": "^[0-9a-f]{64}$",
+        "type": "hash",
+        "color": "#cc99ff",
+        "enabled": true
+      },
+      {
+        "name": "SHA-512 Hash",
+        "regex": "^[0-9a-f]{128}$",
+        "type": "hash",
+        "color": "#bf80ff",
+        "enabled": true
+      },
+      {
+        "name": "CVE Identifier",
+        "regex": "^cve-\\d{4}-\\d{4,7}$",
+        "type": "cve",
+        "color": "#ffccd5",
+        "enabled": true
+      },
+      {
+        "name": "Defanged Brackets [.]",
+        "regex": "\\[\\.]",
+        "type": "defanged",
+        "color": "#fff9cc",
+        "enabled": true
+      },
+      {
+        "name": "Defanged Parentheses (.)",
+        "regex": "\\(\\.\\)",
+        "type": "defanged",
+        "color": "#fff4b3",
+        "enabled": true
+      },
+      {
+        "name": "Defanged HTTP (hxxp)",
+        "regex": "hxxps?://",
+        "type": "defanged",
+        "color": "#ffef99",
+        "enabled": true
+      }
+    ]
+  },
+  "categories": [
+    {
+      "category": "IP Address",
+      "requiresToken": true,
+      "urls": [
+        "https://www.virustotal.com/gui/ip-address/{token_value}",
+        "https://www.virustotal.com/gui/search/{token_value}",
+        "https://www.shodan.io/host/{token_value}",
+        "https://search.censys.io/hosts/{token_value}",
+        "https://urlscan.io/search/#ip:{token_value}",
+        "https://www.abuseipdb.com/check/{token_value}",
+        "https://www.google.com/search?q={token_encoded}"
+      ],
+      "tabGroups": []
+    },
+    {
+      "category": "Domain",
+      "requiresToken": true,
+      "urls": [
+        "https://www.virustotal.com/gui/domain/{token_value}",
+        "https://www.virustotal.com/gui/search/{token_value}",
+        "https://www.shodan.io/search?query={token_encoded}",
+        "https://search.censys.io/search?resource=hosts&q={token_encoded}",
+        "https://urlscan.io/search/#{token_value}",
+        "https://www.abuseipdb.com/check/{token_value}",
+        "https://www.google.com/search?q={token_encoded}"
+      ],
+      "tabGroups": []
+    },
+    {
+      "category": "URL",
+      "requiresToken": true,
+      "urls": [
+        "https://www.virustotal.com/gui/url/{token_encoded}",
+        "https://www.virustotal.com/gui/search/{token_encoded}",
+        "https://urlscan.io/result/{token_encoded}",
+        "https://urlscan.io/search/#url:{token_encoded}",
+        "https://www.google.com/search?q={token_encoded}"
+      ],
+      "tabGroups": []
+    },
+    {
+      "category": "SHA-256",
+      "requiresToken": true,
+      "urls": [
+        "https://www.virustotal.com/gui/file/{token_value}",
+        "https://www.virustotal.com/gui/search/{token_value}",
+        "https://www.google.com/search?q={token_value}"
+      ],
+      "tabGroups": []
+    },
+    {
+      "category": "SHA-1",
+      "requiresToken": true,
+      "urls": [
+        "https://www.virustotal.com/gui/search/{token_value}",
+        "https://www.google.com/search?q={token_value}"
+      ],
+      "tabGroups": []
+    },
+    {
+      "category": "MD5",
+      "requiresToken": true,
+      "urls": [
+        "https://www.virustotal.com/gui/search/{token_value}",
+        "https://www.google.com/search?q={token_value}"
+      ],
+      "tabGroups": []
+    },
+    {
+      "category": "Email Address",
+      "requiresToken": true,
+      "urls": [
+        "https://www.virustotal.com/gui/search/{token_value}",
+        "https://www.google.com/search?q={token_encoded}"
+      ],
+      "tabGroups": []
+    },
+    {
+      "category": "Filename",
+      "requiresToken": true,
+      "urls": [
+        "https://www.google.com/search?q={token_encoded}"
+      ],
+      "tabGroups": []
+    },
+    {
+      "category": "News & Dashboards",
+      "requiresToken": false,
+      "urls": [
+        "https://www.bleepingcomputer.com/",
+        "https://krebsonsecurity.com/",
+        "https://www.reddit.com/r/cybersecurity/",
+        "https://www.reddit.com/r/blueteamsec/",
+        "https://www.virustotal.com/gui/home/dashboard"
+      ],
+      "tabGroups": []
+    }
+  ]
+}

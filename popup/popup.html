@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Multi-Hunt Launcher</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="stylesheet" href="dark-mode.css" />
+</head>
+<body>
+  <div id="popup-root">
+    <h1 class="popup-title">Multi-Hunt Launcher</h1>
+
+    <div class="field">
+      <label for="category-select">Category</label>
+      <select id="category-select"></select>
+      <div id="no-categories-hint" class="hint" style="display:none;">
+        No configured categories with URLs. Open settings to add some.
+      </div>
+      <div class="hint">
+        URLs to open for this category: <span id="url-count">0</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="value-input">Value</label>
+      <input id="value-input" type="text" placeholder="e.g. 1.2.3.4 or example.com" />
+    </div>
+    <div class="hint">
+      Value is only needed for Categories that require a token.
+    </div>
+
+    <div class="field">
+      <label for="tab-group-input">Tab Group Name</label>
+      <input id="tab-group-input" type="text" placeholder="Hunting!" />
+      <label class="checkbox-row">
+        <input id="no-group-checkbox" type="checkbox" />
+        <span>Don't group tabs</span>
+      </label>
+    </div>
+
+    <div class="field">
+      <label>IOC Hunter</label>
+      <div class="icon-buttons-row">
+        <button
+          id="domain-toggle"
+          class="icon-toggle icon-enabled"
+          title="IOC Highlight enabled for this domain"
+          type="button"
+        >
+          ✓
+        </button>
+        <button
+          id="highlight-toggle"
+          class="icon-toggle icon-off"
+          title="IOC highlighting is OFF (click to enable)"
+          type="button"
+        >
+          🔍
+        </button>
+        <button
+          id="sidebar-toggle"
+          class="sidebar-button"
+          title="Open IOC Sidebar"
+          type="button"
+          disabled
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13zM1.5 1a.5.5 0 0 0-.5.5v13a.5.5 0 0 0 .5.5H11V1H1.5zM12 1v14h2.5a.5.5 0 0 0 .5-.5v-13a.5.5 0 0 0-.5-.5H12z"/>
+          </svg>
+          <span id="ioc-count-badge" class="count-badge">0</span>
+        </button>
+      </div>
+      <div class="hint">
+        When enabled, this page is scanned for IPs, domains, URLs, hashes, emails, etc.,
+        and matches are highlighted in light blue.
+      </div>
+    </div>
+
+    <div class="buttons-row">
+      <button id="hunt-btn" class="btn primary">Hunt</button>
+      <button id="options-btn" class="btn secondary" title="Open settings">
+        ⚙️
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="popup-init.js"></script>
+</body>
+</html>
